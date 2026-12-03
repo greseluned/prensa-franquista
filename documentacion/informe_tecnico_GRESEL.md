@@ -1,4 +1,4 @@
-# Informe técnico: vocabulario controlado del franquismo y prototipo RAG
+# Informe técnico: vocabulario controlado del franquismo y buscador del glosario
 
 **Proyecto:** PID2023-151280OB-C22 · GRESEL-UNED · Departamento de Literatura Española, UNED
 **Autor:** Fernando Obispo Permuy (técnico informático)
@@ -12,7 +12,7 @@
 Este informe documenta cómo se han elaborado los dos recursos publicados en este repositorio:
 
 1. El **vocabulario controlado de entidades del franquismo** (Glosario NER), carpeta `vocabulario/`.
-2. El **prototipo RAG** de recuperación sobre la prensa del repositorio, carpeta `rag/`.
+2. El **buscador del glosario**, prototipo de recuperación sobre la prensa del repositorio, carpeta `Buscador_glosario/` (hasta diciembre de 2026, `rag/`).
 
 ---
 
@@ -66,11 +66,13 @@ El glosario se mantiene en un script Python (`glosario_ner_franquismo.py`) que g
 
 ---
 
-## 3. Prototipo RAG
+## 3. Buscador del glosario
+
+Hasta diciembre de 2026 este prototipo se llamaba «prototipo RAG» y su carpeta, `rag/`. Por indicación de la investigadora principal se denomina ahora *buscador del glosario*, para no confundirlo con el sistema RAG que el proyecto desarrollará más adelante.
 
 ### 3.1 Antecedentes
 
-Una primera exploración comparó frameworks RAG (LlamaIndex, LangChain, Haystack), bases vectoriales (ChromaDB, FAISS, Weaviate, Pinecone) y modelos de embeddings, y construyó un prototipo de recuperación solo sobre el glosario. Tras la revisión de la investigadora principal, que indicó que el RAG debía operar sobre los propios periódicos con el glosario como capa adicional, se desarrolló el prototipo actual.
+Una primera exploración comparó frameworks RAG (LlamaIndex, LangChain, Haystack), bases vectoriales (ChromaDB, FAISS, Weaviate, Pinecone) y modelos de embeddings, y construyó un prototipo de recuperación solo sobre el glosario. Tras la revisión de la investigadora principal, que indicó que la recuperación debía operar sobre los propios periódicos con el glosario como capa adicional, se desarrolló el prototipo actual.
 
 ### 3.2 Arquitectura
 

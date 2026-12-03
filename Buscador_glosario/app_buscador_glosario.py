@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-RAG Prensa Franquista — Interfaz de recuperación dual
+Buscador del glosario · Prensa franquista — Interfaz de recuperación dual
 GRESEL-UNED · PID2023-151280OB-C22
 
 Corpus principal : Periódicos franquistas (Filipinas + Puerto Rico)
@@ -10,13 +10,13 @@ Motor            : TF-IDF + SVD + similitud coseno (scikit-learn)
 Generación local : Ollama (opcional — modelos: qwen2.5:3b, llama3.2:3b, mistral)
 
 Ejecutar con:
-    streamlit run app_rag_prensa_franquista.py
+    streamlit run app_buscador_glosario.py
 
 Uso dentro del repositorio greseluned/prensa-franquista:
     prensa-franquista/
         Filipinas/  y  Puerto-Rico/        ← corpus (.txt), se detecta automáticamente
         vocabulario/vocabulario_gresel_completo.json   ← capa experta
-        rag/app_rag_prensa_franquista.py   ← este script
+        Buscador_glosario/app_buscador_glosario.py   ← este script
 
 También admite una carpeta corpus/ y un glosario_ner_franquismo.py
 situados junto al script (versión distribuida en ZIP).
@@ -37,7 +37,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 # ─── Configuración de página ─────────────────────────────────────────────────
 st.set_page_config(
-    page_title="RAG Prensa Franquista · GRESEL-UNED",
+    page_title="Buscador del glosario · Prensa franquista · GRESEL-UNED",
     page_icon="📰",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -253,7 +253,7 @@ def parse_filename(fname: str) -> dict:
     return meta
 
 
-# ─── Carga y caché del sistema RAG ──────────────────────────────────────────
+# ─── Carga y caché del buscador ──────────────────────────────────────────
 @st.cache_resource(show_spinner=False)
 def build_rag_system(corpus_root_str: str, glosario_path_str: str):
     """
@@ -561,14 +561,14 @@ def use_example(q):
 
 # ─── Sidebar ─────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.markdown("## 📰 RAG Prensa Franquista")
+    st.markdown("## 📰 Buscador del glosario")
     st.markdown("**GRESEL-UNED**  \n`PID2023-151280OB-C22`")
     st.markdown('<hr class="sep"/>', unsafe_allow_html=True)
 
     ready = CORPUS_ROOT is not None and GLOSARIO_PATH is not None
     if not ready:
         if CORPUS_ROOT is None:
-            st.error("No se encontró el corpus. Ejecuta la app desde la carpeta rag/ del repositorio prensa-franquista.")
+            st.error("No se encontró el corpus. Ejecuta la app desde la carpeta Buscador_glosario/ del repositorio prensa-franquista.")
         if GLOSARIO_PATH is None:
             st.error("No se encontró el vocabulario (vocabulario/vocabulario_gresel_completo.json).")
 
@@ -655,7 +655,7 @@ with st.sidebar:
 # ─── Área principal ───────────────────────────────────────────────────────────
 st.markdown("""
 <div class="rag-header">
-    <div class="rag-title">📰 RAG Prensa Franquista</div>
+    <div class="rag-title">📰 Buscador del glosario · Prensa franquista</div>
     <div class="rag-sub">
         Recuperación dual sobre periódicos históricos (Filipinas · Puerto Rico) + Glosario NER del Franquismo
     </div>
@@ -696,7 +696,7 @@ query = st.session_state.query_text.strip()
 
 if run_search and query:
     if not rag_ready:
-        st.error("El sistema RAG no está disponible.")
+        st.error("El buscador no está disponible.")
     else:
         with st.spinner("Buscando en corpus y glosario…"):
             pf = None if pub_filter == "Todas" else pub_filter

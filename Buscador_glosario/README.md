@@ -1,6 +1,8 @@
-# Prototipo RAG — Prensa franquista
+# Buscador del glosario — Prensa franquista
 
 Aplicación local de recuperación semántica sobre las transcripciones de este repositorio, con el vocabulario controlado de entidades del franquismo como capa experta.
+
+Hasta diciembre de 2026 esta carpeta se llamaba `rag/`. Se cambió el nombre para no confundir este buscador con el sistema RAG que el proyecto desarrollará más adelante.
 
 ## Qué hace
 
@@ -22,7 +24,7 @@ Funciona sin conexión a internet y sin GPU.
 
 ```bash
 git clone https://github.com/greseluned/prensa-franquista.git
-cd prensa-franquista/rag
+cd prensa-franquista/Buscador_glosario
 pip install -r requirements.txt
 ```
 
@@ -30,10 +32,10 @@ El repositorio completo ocupa varios GB porque incluye las transcripciones.
 
 ## Ejecución
 
-Desde la carpeta `rag/`:
+Desde la carpeta `Buscador_glosario/`:
 
 ```bash
-streamlit run app_rag_prensa_franquista.py
+streamlit run app_buscador_glosario.py
 ```
 
 La aplicación se abre en el navegador (`http://localhost:8501`). La primera vez tarda un poco en indexar el corpus.

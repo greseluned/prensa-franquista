@@ -1,0 +1,9 @@
+# Buscador del glosario · Prensa franquista — Dependencias
+# GRESEL-UNED · PID2023-151280OB-C22
+#
+# Instalar con:   pip install -r requirements.txt
+# Ejecutar con:   streamlit run app_buscador_glosario.py   (desde la carpeta Buscador_glosario/)
+
+streamlit>=1.32.0
+scikit-learn>=1.3.0
+numpy>=1.24.0

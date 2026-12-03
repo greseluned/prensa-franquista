@@ -105,7 +105,6 @@ html, body,
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
-.pub-Excelsior       { background: #E3F2FD; color: #0D47A1; }
 .pub-Hispanidad      { background: #FCE4EC; color: #880E4F; }
 .pub-Yugo            { background: #FFF9C4; color: #5D4037; }
 .pub-Avance          { background: #E8F5E9; color: #1B5E20; }
@@ -209,7 +208,6 @@ GLOSARIO_PATH = next((p for p in GLOSARIO_CANDIDATES if p.exists()), None)
 
 # Publicaciones y sus carpetas
 PUBLICACIONES = {
-    "Excelsior":    "Filipinas/Excelsior/txt",
     "Hispanidad":   "Filipinas/Hispanidad/txt",
     "Yugo":         "Filipinas/Yugo/txt",
     "Avance":       "Puerto-Rico/Avance/txt",
@@ -217,7 +215,7 @@ PUBLICACIONES = {
 }
 
 PAIS = {
-    "Excelsior": "Filipinas", "Hispanidad": "Filipinas", "Yugo": "Filipinas",
+    "Hispanidad": "Filipinas", "Yugo": "Filipinas",
     "Avance": "Puerto Rico", "Los-Quijotes": "Puerto Rico",
 }
 
@@ -226,7 +224,7 @@ PAIS = {
 def parse_filename(fname: str) -> dict:
     """
     Extrae publicación, fecha, número de ejemplar y página
-    desde nombres como: Excelsior-1937-10-01-N1053_p003.txt
+    desde nombres como: Hispanidad-1940-04-01-N4_p009.txt
     """
     stem = Path(fname).stem
     meta = {"publicacion": "Desconocida", "fecha": "", "numero": "", "pagina": ""}

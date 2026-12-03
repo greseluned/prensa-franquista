@@ -88,7 +88,7 @@ Consulta
 
 - Interfaz: Streamlit, ejecución local (`localhost:8501`).
 - Sin dependencia de red ni de GPU.
-- Corpus: páginas `.txt` de *Excelsior*, *Hispanidad*, *Yugo*, *Avance* y *Los Quijotes*. En la versión enviada a la investigadora principal se indexaron 1.925 páginas.
+- Corpus: páginas `.txt` de *Hispanidad*, *Yugo*, *Avance* y *Los Quijotes*. En la versión enviada a la investigadora principal se indexaron 1.925 páginas, que incluían las de *Excelsior* (1937-1940), retirado del corpus en diciembre de 2026.
 - Los metadatos (fecha, número, página) se extraen del nombre de cada fichero.
 
 ### 3.3 Prueba funcional
@@ -103,7 +103,7 @@ Consultas ejecutadas sobre el prototipo y resultado principal devuelto:
 | «Prensa y propaganda del régimen franquista» | 56 % | Portada de *Yugo*: Delegación Territorial de Prensa y Propaganda de FET de las JONS en Filipinas |
 | «República española comunismo» (filtro *Excelsior*) | 24 % | Artículos de *Excelsior* de 1938 sobre la amenaza comunista |
 
-Se trata de una prueba cualitativa; no se ha realizado todavía una evaluación sistemática con métricas.
+Se trata de una prueba cualitativa; no se ha realizado todavía una evaluación sistemática con métricas. La prueba se hizo con la versión del corpus que incluía *Excelsior* (1937-1940); la última consulta no puede repetirse desde que esa cabecera se retiró del corpus en diciembre de 2026.
 
 ### 3.4 Limitaciones
 

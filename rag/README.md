@@ -4,7 +4,7 @@ Aplicación local de recuperación semántica sobre las transcripciones de este 
 
 ## Qué hace
 
-- Indexa las páginas `.txt` de las cinco cabeceras del repositorio (*Excelsior*, *Hispanidad* y *Yugo* en Filipinas; *Avance* y *Los Quijotes* en Puerto Rico).
+- Indexa las páginas `.txt` de cuatro cabeceras del repositorio (*Hispanidad* y *Yugo* en Filipinas; *Avance* y *Los Quijotes* en Puerto Rico). *Excelsior* (1937-1940) se retiró del corpus en diciembre de 2026.
 - Ante una consulta, recupera las páginas más próximas (TF-IDF de 1-2 gramas, SVD a 512 dimensiones y similitud coseno) y muestra publicación, fecha, número y página.
 - Junto a cada resultado muestra las entradas del vocabulario relacionadas (1.105 entradas, carpeta `../vocabulario/`).
 - Permite filtrar por publicación y ajustar el número de resultados.
